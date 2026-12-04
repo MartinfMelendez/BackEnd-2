@@ -1,4 +1,5 @@
 import sessionService from "../services/session.service.js"
+import { registrarValidacion } from "../utils/registrarValidacion.js"
 class SessionController {
     async getAll(req, res, next) {
         try {
@@ -11,9 +12,10 @@ class SessionController {
 
     async create(req, res, next) {
         try {
+
             const data = req.body
             const newUser = await sessionService.create(data)
-            res.status(201).json({ "status": "Success", "playload": newUser })
+            res.status(201).json({ "status": "Success", "payload": newUser })
         } catch (error) {
             next(error)
         }

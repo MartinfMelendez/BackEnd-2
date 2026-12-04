@@ -48,7 +48,7 @@ Crear un archivo `.env` en la raíz del proyecto, tomando como referencia `.env.
 
 ```env
 PORT=8080
-MONGO_URI=mONGO_URI
+MONGO_URL=MONGO_URL
 NODE_ENV=development
 
 **Importante:** los valores son de ejemplo. La conexión a MongoDB y la autenticación con JWT corresponden a futuras implementaciones; no implica que estén activas en esta primera entrega. No subir el archivo `.env` al repositorio.
@@ -206,7 +206,7 @@ Al devolver la respuesta al cliente solo se devuelven los datos relevantes para 
 Respuesta esperada:
 
 ```json
-{"status":"Success","playload":{"firstName":"juan","lastName":"pérez","email":"juan.perez@example.com"}}
+{"status":"Success","payload":{"firstName":"juan","lastName":"pérez","email":"juan.perez@example.com"}}
 ```
 Código HTTP esperado: `201 Created`.
 

@@ -8,12 +8,7 @@ class SessionService {
 
     async create(data) {
         const { firstName, lastName, email, password } = data
-        if (!firstName || !lastName || !email || !password) {
-            throw new APIError('Todos los campos son obligatorios', 400)
-        }
-        if (password.length <= 8) {
-            throw new APIError('La contraseña debe contener 8 o mas caracteres', 400)
-        }
+
         const emailNormalizado = email.toLowerCase().trim()
         const pass = password.trim()
         const passHash = await createHash(pass)
