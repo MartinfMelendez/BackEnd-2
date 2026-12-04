@@ -20,6 +20,7 @@ En esta primera etapa se prepara la estructura para los siguientes recursos:
 - **MongoDB:** base de datos NoSQL.
 - **Mongoose:** modelado y conexión con MongoDB.
 - **bcrypt** para hashear y compara contraseñas
+- **ZOD** para validacion de datos
 
 
 ## 📦 Instalación
@@ -110,9 +111,11 @@ BackEnd-2/
 |   |       └──users.model.js
 │   ├── middlewares/
 |   |   ├──errorHandler.js
+|   |   ├──validacion.middleware.js
 |   |   └──notFound.middleware.js
 │   └── utils/
-|   |   ├──APIErrors.js
+|       ├──APIErrors.js
+|       ├──registrarValidacion.js
 |       └──password.js
 ├── .env
 ├── .env.example
@@ -199,8 +202,8 @@ Código HTTP esperado: `200 OK`.
 **POST** `/api/session/register`
 
 Endpoint utilizado para la creacion de usuarios nuevos. 
-En este endpoint ademas de crear los usuarios se validan que los datos que se ingresan esten completos, asi como tambien se normaliza el email para guardarlo en la base de datos. 
-Con respecto a la contraseña a traves de bcrypt se realizar un hash para evitar la contraseña en texto plano.
+En este endpoint se crea un usuairo nuevo, previamente a traves de el middleware validacion.middleware.js se valida antes de que ingrese al controller que los datos cumplan con el formato correspondiente, esto se logra utilizando la libreria de ZOD.
+Con respecto a la contraseña a traves de bcrypt se realizar un hash para evitar que la contraseña ingrese en formato texto plano.
 Al devolver la respuesta al cliente solo se devuelven los datos relevantes para el, ocultando de esta forma el rol y la contraseña creada.
 
 Respuesta esperada:
@@ -217,6 +220,14 @@ Respuesta esperada en caso de que el mail ya se encuentre registrado:
 ```
 
 Código HTTP esperado: `409 Conflict`.
+
+Respuesta esperada en caso de que alguno de los campos no este completo o sea invalido el mail
+
+```json
+{"success":false,"errorName":"APIError","message":"Error de validación","details":{"firstName":["El nombre es un campo obligatorio y debe contener al menos 3 caracteres"],"lastName":["El apellido es un campo obligatorio y debe contener al menos 3 caracteres"],"email":["El formato de email no es válido"]}}
+```
+
+Código HTTP esperado: `400 Bad Request`.
 
 ## 🔐 Seguridad y configuración
 
