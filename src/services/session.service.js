@@ -9,19 +9,19 @@ class SessionService {
     async create(data) {
         const { firstName, lastName, email, password } = data
 
-        const emailNormalizado = email.toLowerCase().trim()
+
         const pass = password.trim()
         const passHash = await createHash(pass)
 
-        const existe = await this.repository.getByEmail(emailNormalizado)
+        const existe = await this.repository.getByEmail(email)
 
         if (existe) {
             throw new APIError('Email ya se encuentra registrado', 409)
         }
         const usuarioNormalizado = {
-            firstName: firstName.trim().toLowerCase(),
-            lastName: lastName.trim().toLowerCase(),
-            email: emailNormalizado,
+            firstName: firstName,
+            lastName: lastName,
+            email: email,
             password: passHash
         }
 
@@ -43,6 +43,17 @@ class SessionService {
             lastName: user.lastName,
             email: user.email
         }))
+    }
+
+    async login(email, password) {
+        const user = await this.repository.getByEmail(email)
+        if (!user) {
+            throw new APIError('Usuario no encontrado', 404)
+        }
+        const isValidPassword = await compareHash(password, user.password)
+        if (!isValidPassword) {
+            throw new APIError('Credenciales inválidas', 401)
+        }
     }
 }
 

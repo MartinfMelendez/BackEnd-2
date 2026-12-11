@@ -1,6 +1,6 @@
 import { config } from "dotenv";
 config();
-const variablesRequeridas = ["PORT", "MONGO_URL", "NODE_ENV"]
+const variablesRequeridas = ["PORT", "MONGO_URL", "NODE_ENV", "JWT_SECRET"];
 
 for (let variable of variablesRequeridas) {
     if (!process.env[variable]) {
@@ -12,5 +12,6 @@ for (let variable of variablesRequeridas) {
 export default {
     PORT: process.env.PORT,
     MONGO_URL: process.env.MONGO_URL,
-    NODE_ENV: process.env.NODE_ENV
+    NODE_ENV: process.env.NODE_ENV,
+    JWT_SECRET: process.env.JWT_SECRET
 }

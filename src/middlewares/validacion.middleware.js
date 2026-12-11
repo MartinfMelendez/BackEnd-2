@@ -6,7 +6,17 @@ const validarRegistro = (req, res, next) => {
     if (!result.success) {
         return next(new APIError("Error de validación", 400, result.error.flatten().fieldErrors));
     }
+    req.body = result.data;
     next()
 };
 
-export default validarRegistro;
+const validarLogin = (req, res, next) => {
+    const result = validarLogin.safeParse(req.body);
+    if (!result.success) {
+        return next(new APIError("Error de validación", 400, result.error.flatten().fieldErrors));
+    }
+    req.body = result.data;
+    next()
+};
+
+export { validarRegistro, validarLogin };
