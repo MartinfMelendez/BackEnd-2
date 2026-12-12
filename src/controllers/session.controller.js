@@ -25,6 +25,12 @@ class SessionController {
         try {
             const { email, password } = req.body
             const user = await sessionService.login(email, password)
+
+            res.cookie('currentUser', user.accesstoken, {
+                httpOnly: true,
+                maxAge: 60 * 60 * 1000,
+                sameSite: 'lax'
+            })
             res.status(200).json({ "status": "Success", "message": "Login exitoso", "payload": user })
         } catch (error) {
             next(error)
