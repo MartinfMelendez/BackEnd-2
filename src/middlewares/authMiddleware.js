@@ -4,12 +4,13 @@ import { verificarJWT } from "../utils/jwt.js";
 
 export const authMiddleware = (req, res, next) => {
     try {
-        const token = req.cookies.token;
+        const token = req.cookies.currentUser;
         if (!token) {
-            throw new APIError("No token provided", 401);
+            throw new APIError("Usuario no autenticado", 401);
         }
 
         const decoded = verificarJWT(token);
+
         req.user = decoded.user;
         next();
         if (!decoded) {

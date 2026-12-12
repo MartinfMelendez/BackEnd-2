@@ -25,7 +25,6 @@ class SessionController {
         try {
             const { email, password } = req.body
             const user = await sessionService.login(email, password)
-
             res.cookie('currentUser', user.accesstoken, {
                 httpOnly: true,
                 maxAge: 60 * 60 * 1000,
@@ -35,6 +34,29 @@ class SessionController {
         } catch (error) {
             next(error)
         }
+    }
+
+    async getCurrent(req, res, next) {
+        try {
+
+            res.status(200).json({
+                status: 'success',
+                message: 'Usuario actual obtenido correctamente',
+                payload: req.user
+            })
+        } catch (error) {
+            next(error)
+        }
+    }
+
+    async logout(req, res, next) {
+        try {
+            res.clearCookie('currentUser');
+            res.status(200).json({ status: 'success', message: 'Logout exitoso' });
+        } catch (error) {
+            next(error);
+        }
+
     }
 }
 
