@@ -24,6 +24,8 @@ class SessionController {
     async login(req, res, next) {
         try {
             const { email, password } = req.body
+            const user = await sessionService.login(email, password)
+            res.status(200).json({ "status": "Success", "message": "Login exitoso", "payload": user })
         } catch (error) {
             next(error)
         }

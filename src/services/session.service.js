@@ -1,5 +1,6 @@
 import SessionRepository from "../repositories/session.repository.js";
-import { createHash } from "../utils/password.js";
+import { createHash, compareHash } from "../utils/password.js";
+import { generarJWT } from "../utils/jwt.js";
 import APIError from "../utils/APIErrors.js";
 class SessionService {
     constructor() {
@@ -54,9 +55,22 @@ class SessionService {
         if (!isValidPassword) {
             throw new APIError('Credenciales inválidas', 401)
         }
+
+        const userData = {
+            id: user._id,
+            email: user.email,
+            role: user.role,
+        }
+
+        const token = generarJWT(userData)
+
+        return {
+            "accesstoken": token,
+            user: { id: user._id, email: user.email, role: user.role }
+        }
+
     }
 }
-
 const sessionService = new SessionService();
 
 export default sessionService;

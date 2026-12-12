@@ -1,5 +1,5 @@
 import APIError from "../utils/APIErrors.js";
-import { registrarValidacion } from "../utils/registrarValidacion.js";
+import { registrarValidacion, validarLogin } from "../utils/registrarValidacion.js";
 
 const validarRegistro = (req, res, next) => {
     const result = registrarValidacion.safeParse(req.body);
@@ -10,7 +10,7 @@ const validarRegistro = (req, res, next) => {
     next()
 };
 
-const validarLogin = (req, res, next) => {
+const loginValidation = (req, res, next) => {
     const result = validarLogin.safeParse(req.body);
     if (!result.success) {
         return next(new APIError("Error de validación", 400, result.error.flatten().fieldErrors));
@@ -19,4 +19,4 @@ const validarLogin = (req, res, next) => {
     next()
 };
 
-export { validarRegistro, validarLogin };
+export { validarRegistro, loginValidation };
