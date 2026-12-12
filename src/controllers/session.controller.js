@@ -1,5 +1,5 @@
 import sessionService from "../services/session.service.js"
-import { registrarValidacion } from "../utils/registrarValidacion.js"
+
 class SessionController {
     async getAll(req, res, next) {
         try {
@@ -41,7 +41,7 @@ class SessionController {
 
             res.status(200).json({
                 status: 'success',
-                message: 'Usuario actual obtenido correctamente',
+                message: 'Usuario autenticado correctamente',
                 payload: req.user
             })
         } catch (error) {

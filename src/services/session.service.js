@@ -49,7 +49,7 @@ class SessionService {
     async login(email, password) {
         const user = await this.repository.getByEmail(email)
         if (!user) {
-            throw new APIError('Usuario no encontrado', 404)
+            throw new APIError('Credenciales inválidas', 401)
         }
         const isValidPassword = await compareHash(password, user.password)
         if (!isValidPassword) {

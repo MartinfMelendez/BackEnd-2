@@ -21,6 +21,8 @@ En esta primera etapa se prepara la estructura para los siguientes recursos:
 - **Mongoose:** modelado y conexión con MongoDB.
 - **bcrypt** para hashear y compara contraseñas
 - **ZOD** para validacion de datos
+- **cookie-parser** para leer cookies para el loguin de usuarios
+- **JWT** utilizado para firmar los token
 
 
 ## 📦 Instalación
@@ -112,10 +114,12 @@ BackEnd-2/
 │   ├── middlewares/
 |   |   ├──errorHandler.js
 |   |   ├──validacion.middleware.js
+|   |   ├──authMiddleware.js
 |   |   └──notFound.middleware.js
 │   └── utils/
 |       ├──APIErrors.js
 |       ├──registrarValidacion.js
+|       ├──jwt.js
 |       └──password.js
 ├── .env
 ├── .env.example
@@ -197,7 +201,7 @@ Respuesta esperada:
 
 Código HTTP esperado: `200 OK`.
 
-### 4. Listado de Usuarios
+### 4. Creacion de Usuarios
 
 **POST** `/api/session/register`
 
@@ -229,6 +233,65 @@ Respuesta esperada en caso de que alguno de los campos no este completo o sea in
 
 Código HTTP esperado: `400 Bad Request`.
 
+### 4. Loguin de Usuarios
+
+**POST** `/api/session/loguin`
+
+Endpoint utilizado para poder loguear un usuario utilizando JWT para la configuracion del token y Cookie para almacenar esta informacion y utilizarla en otros endpoint.
+Se debe de pasar en el body el email y contraseña del usuario, la cual sera validada contra la base de datos para ver su existencia.
+
+Repuesta esperada en caso de que email y clave sean correcta. 
+***El token esta abreviado a modo de ejemplo.***
+
+```json
+{"status":"Success",
+"message":"Login exitoso",
+"payload":{"accesstoken":"eyJhbGciOiJCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNmIxYzhjMzE3M.bo8koN0L5",
+           "user":{"id":"6b1c8c3171e5ea1965a3628b",
+           "email":"martin.melendez@example.com",
+           "role":"user"}}}
+```
+
+Código HTTP esperado: `200 OK`.
+
+Respuesta esperada en caso de que el email o la clave no sean validos. Esto contempla que el email ingresado no este registrado en la base de datos.
+
+```json
+{"success":false,
+"errorName":"APIError",
+"message":"Credenciales inválidas",
+"details":null}
+```
+
+Código HTTP esperado: `401 Unauthorized`.
+
+### 4. Ruta protegida
+
+**GET** `/api/session/current`
+
+Este endpoint es utilizado para validar como ruta protegida. Para ingresar a esta ruta el usuario previamente debe de haberse logueado en la ruta de loguin. Sin este paso previo no se podra ingresar a current.
+
+```json
+{"status":"success",
+"message":"Usuario autenticado correctamente",
+"payload":{"id":"6b1c8c3171e5ea1965a3628b",
+          "email":"martin.melendez@example.com",
+          "role":"user"}}
+```
+
+Código HTTP esperado: `200 OK`.
+
+Respuesta esperada cuando el usuario no se logueo previamente.
+
+```json
+{"success":false,
+"errorName":"APIError",
+"message":"Usuario no autenticado",
+"details":null}
+```
+
+Código HTTP esperado: `401 Unauthorized`.
+
 ## 🔐 Seguridad y configuración
 
 El proyecto utiliza un archivo `.env` para configurar valores específicos del entorno de ejecución.
@@ -240,6 +303,8 @@ Las variables previstas para la evolución del proyecto son:
 | `PORT` | Puerto en el que escucha el servidor. |
 | `NODE_ENV` | Entorno de ejecución, por ejemplo `development`. |
 | `MONGO_URL` | Cadena de conexión prevista para MongoDB. |
+| `JWT_SECRET` | Clave para firmar nuestro token |
+| `JWT_EXPIRES_IN` | Tiempo en el que expira el token |
 
 El archivo `.gitignore` excluye `.env` y `node_modules` para evitar publicar credenciales y dependencias instaladas.
 
