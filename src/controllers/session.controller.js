@@ -1,5 +1,6 @@
 import sessionService from "../services/session.service.js"
-import { generarJWT } from "../utils/jwt.js"
+import { generarJWT, verificarJWT } from "../utils/jwt.js"
+import env from '../config/config.js'
 
 class SessionController {
     async getAll(req, res, next) {
@@ -25,7 +26,6 @@ class SessionController {
 
             const token = generarJWT(req.user)
 
-
             res.cookie('currentUser', token, {
                 httpOnly: true,
                 maxAge: 60 * 60 * 1000,
@@ -47,6 +47,7 @@ class SessionController {
                 payload: req.user
             })
         } catch (error) {
+
             next(error)
         }
     }

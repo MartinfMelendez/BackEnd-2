@@ -3,7 +3,6 @@ import passport from "passport";
 import "../../config/passport.config.js";
 import sessionController from "../../controllers/session.controller.js";
 import { validarRegistro, loginValidation } from "../../middlewares/validacion.middleware.js";
-import { authMiddleware } from "../../middlewares/authMiddleware.js";
 
 const sessionsRouter = Router();
 

@@ -1,6 +1,5 @@
 import SessionRepository from "../repositories/session.repository.js";
 import { createHash, compareHash } from "../utils/password.js";
-import { generarJWT } from "../utils/jwt.js";
 import APIError from "../utils/APIErrors.js";
 class SessionService {
     constructor() {
