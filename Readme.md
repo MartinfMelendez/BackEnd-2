@@ -54,7 +54,7 @@ PORT=8080
 MONGO_URL=MONGO_URL
 NODE_ENV=development
 
-**Importante:** los valores son de ejemplo. La conexión a MongoDB y la autenticación con JWT corresponden a futuras implementaciones; no implica que estén activas en esta primera entrega. No subir el archivo `.env` al repositorio.
+**Importante:** los valores son de ejemplo.
 
 ## ▶️ Ejecución del servidor
 
@@ -203,7 +203,7 @@ Código HTTP esperado: `200 OK`.
 
 ### 4. Creacion de Usuarios
 
-**POST** `/api/session/register`
+**POST** `/api/sessions/register`
 
 Endpoint utilizado para la creacion de usuarios nuevos. 
 En este endpoint se crea un usuairo nuevo, previamente a traves de el middleware validacion.middleware.js se valida antes de que ingrese al controller que los datos cumplan con el formato correspondiente, esto se logra utilizando la libreria de ZOD.
@@ -235,7 +235,7 @@ Código HTTP esperado: `400 Bad Request`.
 
 ### 4. Loguin de Usuarios
 
-**POST** `/api/session/loguin`
+**POST** `/api/sessions/loguin`
 
 Endpoint utilizado para poder loguear un usuario utilizando JWT para la configuracion del token y Cookie para almacenar esta informacion y utilizarla en otros endpoint.
 Se debe de pasar en el body el email y contraseña del usuario, la cual sera validada contra la base de datos para ver su existencia.
@@ -267,7 +267,7 @@ Código HTTP esperado: `401 Unauthorized`.
 
 ### 4. Ruta protegida
 
-**GET** `/api/session/current`
+**GET** `/api/sessions/current`
 
 Este endpoint es utilizado para validar como ruta protegida. Para ingresar a esta ruta el usuario previamente debe de haberse logueado en la ruta de loguin. Sin este paso previo no se podra ingresar a current.
 
