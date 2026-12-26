@@ -57,17 +57,12 @@ class SessionService {
         }
 
         const userData = {
-            id: user._id,
+            id: user._id ?? user.id,
             email: user.email,
             role: user.role,
         }
 
-        const token = generarJWT(userData)
-
-        return {
-            "accesstoken": token,
-            user: { id: user._id, email: user.email, role: user.role }
-        }
+        return userData
 
     }
 }

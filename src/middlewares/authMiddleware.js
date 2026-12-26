@@ -11,12 +11,11 @@ export const authMiddleware = (req, res, next) => {
 
         const decoded = verificarJWT(token);
 
-        req.user = decoded.user;
-        next();
         if (!decoded) {
             throw new APIError("Invalid token", 401);
         }
-
+        req.user = decoded.user;
+        next();
     } catch (error) {
         next(error)
     }

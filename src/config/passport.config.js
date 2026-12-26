@@ -1,5 +1,8 @@
 import passport from "passport";
 import { Strategy as LocalStrategy } from "passport-local";
+import { Strategy as JwtStrategy } from 'passport-jwt';
+import env from "./config.js";
+
 import sessionService from "../services/session.service.js";
 
 passport.use('register', new LocalStrategy({
@@ -31,4 +34,29 @@ passport.use('login', new LocalStrategy({
         }
     }))
 
-passport.use('current', new LocalStrategy({}, {}))
+
+const cookieExtractor = req => {
+    let token = null
+    if (req && req.cookies) {
+        token = req.cookies.currentUser
+    }
+    return token
+}
+
+passport.use('current', new JwtStrategy({ jwtFromRequest: cookieExtractor, secretOrKey: env.JWT_SECRET }, async (jwtPayload, done) => {
+    try {
+        const user = jwtPayload.user;
+
+        if (!user) {
+            return done(null, false);
+        }
+
+        return done(null, {
+            id: user.id ?? user._id,
+            email: user.email,
+            role: user.role
+        });
+    } catch (error) {
+        return done(error)
+    }
+}))

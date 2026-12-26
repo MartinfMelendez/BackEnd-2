@@ -1,4 +1,5 @@
 import sessionService from "../services/session.service.js"
+import { generarJWT } from "../utils/jwt.js"
 
 class SessionController {
     async getAll(req, res, next) {
@@ -21,13 +22,17 @@ class SessionController {
 
     async login(req, res, next) {
         try {
-            const user = req.user.accesstoken
-            res.cookie('currentUser', user, {
+
+            const token = generarJWT(req.user)
+
+
+            res.cookie('currentUser', token, {
                 httpOnly: true,
                 maxAge: 60 * 60 * 1000,
                 sameSite: 'lax'
             })
-            res.status(200).json({ "status": "Success", "message": "Login exitoso", "payload": user })
+
+            res.status(200).json({ "status": "Success", "message": "Login exitoso", "payload": token })
         } catch (error) {
             next(error)
         }
