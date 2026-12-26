@@ -21,9 +21,8 @@ class SessionController {
 
     async login(req, res, next) {
         try {
-            const { email, password } = req.body
-            const user = await sessionService.login(email, password)
-            res.cookie('currentUser', user.accesstoken, {
+            const user = req.user.accesstoken
+            res.cookie('currentUser', user, {
                 httpOnly: true,
                 maxAge: 60 * 60 * 1000,
                 sameSite: 'lax'

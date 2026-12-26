@@ -17,3 +17,18 @@ passport.use('register', new LocalStrategy({
 
     }))
 
+
+passport.use('login', new LocalStrategy({
+    usernameField: 'email',
+    passReqToCallback: true
+},
+    async (eq, email, password, done) => {
+        try {
+            const result = await sessionService.login(email, password)
+            return done(null, result)
+        } catch (error) {
+            return done(error)
+        }
+    }))
+
+passport.use('current', new LocalStrategy({}, {}))

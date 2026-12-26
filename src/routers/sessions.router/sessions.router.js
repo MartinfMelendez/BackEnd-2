@@ -11,6 +11,6 @@ sessionsRouter.get('/', sessionController.getAll)
 sessionsRouter.get('/current', authMiddleware, sessionController.getCurrent)
 sessionsRouter.get('/logout', authMiddleware, sessionController.logout)
 sessionsRouter.post('/register', validarRegistro, passport.authenticate('register', { session: false }), sessionController.create)
-sessionsRouter.post('/login', loginValidation, sessionController.login)
+sessionsRouter.post('/login', loginValidation, passport.authenticate('login', { session: false }), sessionController.login)
 
 export default sessionsRouter;
