@@ -8,7 +8,7 @@ class SessionService {
     }
 
     async create(data) {
-        const { firstName, lastName, email, password } = data
+        const { first_name, last_name, email, password } = data
 
 
         const pass = password.trim()
@@ -20,8 +20,8 @@ class SessionService {
             throw new APIError('Email ya se encuentra registrado', 409)
         }
         const usuarioNormalizado = {
-            firstName: firstName,
-            lastName: lastName,
+            first_name: first_name,
+            last_name: last_name,
             email: email,
             password: passHash
         }
@@ -29,8 +29,8 @@ class SessionService {
         const newUser = await this.repository.create(usuarioNormalizado)
 
         return {
-            firstName: newUser.firstName,
-            lastName: newUser.lastName,
+            first_name: newUser.first_name,
+            last_name: newUser.last_name,
             email: newUser.email
         }
 
@@ -40,8 +40,8 @@ class SessionService {
         const allUser = await this.repository.getAll();
 
         return allUser.map(user => ({
-            firstName: user.firstName,
-            lastName: user.lastName,
+            first_name: user.first_name,
+            last_name: user.last_name,
             email: user.email
         }))
     }

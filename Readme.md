@@ -193,9 +193,9 @@ Respuesta esperada:
 
 ```json
 {"status":"Success","payload":[
-  {"firstName":"juan","lastName":"pérez","email":"juan.perez@example.com"},
-  {"firstName":"juan","lastName":"pérez","email":"perez.juan@example.com"},{
-    "firstName":"martin","lastName":"melendez","email":"martinz@example.com"}]
+  {"first_name":"juan","last_name":"pérez","email":"juan.perez@example.com"},
+  {"first_name":"juan","last_name":"pérez","email":"perez.juan@example.com"},{
+    "first_name":"martin","last_name":"melendez","email":"martinz@example.com"}]
 }
 ```
 
@@ -213,7 +213,7 @@ Al devolver la respuesta al cliente solo se devuelven los datos relevantes para 
 Respuesta esperada:
 
 ```json
-{"status":"Success","payload":{"firstName":"juan","lastName":"pérez","email":"juan.perez@example.com"}}
+{"status":"Success","payload":{"first_name":"juan","last_name":"pérez","email":"juan.perez@example.com"}}
 ```
 Código HTTP esperado: `201 Created`.
 
@@ -228,7 +228,7 @@ Código HTTP esperado: `409 Conflict`.
 Respuesta esperada en caso de que alguno de los campos no este completo o sea invalido el mail
 
 ```json
-{"success":false,"errorName":"APIError","message":"Error de validación","details":{"firstName":["El nombre es un campo obligatorio y debe contener al menos 3 caracteres"],"lastName":["El apellido es un campo obligatorio y debe contener al menos 3 caracteres"],"email":["El formato de email no es válido"]}}
+{"success":false,"errorName":"APIError","message":"Error de validación","details":{"first_name":["El nombre es un campo obligatorio y debe contener al menos 3 caracteres"],"last_name":["El apellido es un campo obligatorio y debe contener al menos 3 caracteres"],"email":["El formato de email no es válido"]}}
 ```
 
 Código HTTP esperado: `400 Bad Request`.
