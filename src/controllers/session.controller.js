@@ -13,9 +13,7 @@ class SessionController {
     async create(req, res, next) {
         try {
 
-            const data = req.body
-            const newUser = await sessionService.create(data)
-            res.status(201).json({ "status": "Success", "payload": newUser })
+            res.status(201).json({ "status": "Success", "message": "Usuario registrado correctamente", "payload": req.user })
         } catch (error) {
             next(error)
         }
