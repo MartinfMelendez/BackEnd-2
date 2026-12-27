@@ -6,7 +6,7 @@ class EventsMongo extends ManagerMongo {
         super(EventsModel);
     }
     async getByCategory(categoria) {
-        return await this.model.findOne({ categoria }).lean();
+        return await this.model.find({ categoria: categoria }).collation({ locale: "es", strength: 1 }).lean();
     }
 }
 export default EventsMongo
