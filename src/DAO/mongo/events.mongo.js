@@ -1,10 +1,12 @@
 import ManagerMongo from "./manager.mongo.js";
-import Events from '../models/events.model.js'
+import EventsModel from '../models/events.model.js'
 
 class EventsMongo extends ManagerMongo {
     constructor() {
-        super(Events);
+        super(EventsModel);
     }
-
+    async getByCategory(categoria) {
+        return await this.model.findOne({ categoria }).lean();
+    }
 }
 export default EventsMongo

@@ -1,9 +1,12 @@
 import { Router } from "express";
-import EventsController from "../../controllers/events.controller.js";
+import eventsController from "../../controllers/events.controller.js";
+
 
 const eventsRouter = Router()
 
-eventsRouter.get('/', EventsController.getAllEvents)
+eventsRouter.get('/search', eventsController.getByCategory)
+eventsRouter.get('/', eventsController.getAllEvents)
+eventsRouter.post('/', eventsController.createEvent)
 
 
 export default eventsRouter

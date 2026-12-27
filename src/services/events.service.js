@@ -3,8 +3,16 @@ class EventsServices {
     constructor() {
         this.repository = new EventsRepository();
     }
+
+    async createEvent(event) {
+        return await this.repository.createEvent(event)
+    }
     async getAll() {
         return await this.repository.getAll()
+    }
+    async getByCategory(categoria) {
+
+        return await this.repository.getByCategory(categoria)
     }
 }
 
